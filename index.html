@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day-stadium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The HandType Cricket</title>
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- Start Screen -->
+    <section id="screen-start" class="screen active">
+      <h1>The HandType Cricket</h1>
+      <p>Pick 0–6. Outsmart the CPU. Chase the target.</p>
+      <button id="btn-enter" type="button">Enter Stadium</button>
+    </section>
+
+    <!-- Loading Screen -->
+    <section id="screen-loading" class="screen" hidden>
+      <h2>Warming Up...</h2>
+      <progress id="load-progress" value="0" max="100"></progress>
+      <p id="load-status">Loading assets (0%)</p>
+    </section>
+
+    <!-- Main Menu -->
+    <section id="screen-menu" class="screen" hidden>
+      <header class="top-bar">
+        <h2>Main Menu</h2>
+        <button id="btn-mute-toggle" type="button" aria-label="Toggle Mute">Sound: ON</button>
+      </header>
+      <nav class="menu-actions">
+        <button id="btn-play" type="button">Play</button>
+        <button id="btn-select-mode" type="button">Select Mode</button>
+        <button id="btn-history" type="button">Match History</button>
+        <button id="btn-settings" type="button">Settings</button>
+      </nav>
+    </section>
+
+    <!-- Game Screen (Toss + Gameplay) -->
+    <section id="screen-game" class="screen" hidden>
+      <header class="hud">
+        <span id="hud-mode">Classic</span>
+        <span id="hud-innings">1st Innings</span>
+        <span id="hud-score">Score: 0</span>
+        <span id="hud-target" hidden>Target: --</span>
+        <span id="hud-timer-balls">Balls: 0</span>
+      </header>
+
+      <!-- Toss Sub-view -->
+      <div id="view-toss">
+        <h3>Coin Toss</h3>
+        <button data-toss="heads" type="button">Heads</button>
+        <button data-toss="tails" type="button">Tails</button>
+        <div id="toss-choice" hidden>
+          <p id="toss-result-text"></p>
+          <button data-role="bat" type="button">Bat First</button>
+          <button data-role="bowl" type="button">Bowl First</button>
+        </div>
+      </div>
+
+      <!-- Active Match Sub-view -->
+      <div id="view-match" hidden>
+        <div class="reveal-board">
+          <div class="pick-box">
+            <span>You</span>
+            <strong id="reveal-player">-</strong>
+          </div>
+          <div class="pick-box">
+            <span>CPU</span>
+            <strong id="reveal-cpu">-</strong>
+          </div>
+        </div>
+
+        <p id="commentary-box">Select a number (0–6) or press keys 0–6.</p>
+
+        <div class="number-pad" role="group" aria-label="Number controls">
+          <button data-num="0" type="button">0</button>
+          <button data-num="1" type="button">1</button>
+          <button data-num="2" type="button">2</button>
+          <button data-num="3" type="button">3</button>
+          <button data-num="4" type="button">4</button>
+          <button data-num="5" type="button">5</button>
+          <button data-num="6" type="button">6</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="screen" hidden>
+      <h2 id="result-title">Match Over</h2>
+      <p id="result-summary"></p>
+      <div id="ball-timeline" class="timeline-strip"></div>
+      <canvas id="share-canvas" width="600" height="315" hidden></canvas>
+      <div class="result-actions">
+        <button id="btn-share-card" type="button">Download Score Card</button>
+        <button id="btn-play-again" type="button">Play Again</button>
+        <button class="btn-back-menu" type="button">Main Menu</button>
+      </div>
+    </section>
+
+    <!-- Match History & Stats Screen -->
+    <section id="screen-history" class="screen" hidden>
+      <h2>Match History & Stats</h2>
+      <div id="stats-overview"></div>
+      <ul id="history-list"></ul>
+      <button class="btn-back-menu" type="button">Back to Menu</button>
+    </section>
+
+    <!-- Settings Screen -->
+    <section id="screen-settings" class="screen" hidden>
+      <h2>Settings</h2>
+      <label for="theme-select">Stadium Theme:</label>
+      <select id="theme-select">
+        <option value="day-stadium">Day Stadium</option>
+        <option value="night-stadium">Night Stadium</option>
+        <option value="street-cricket">Street Cricket</option>
+      </select>
+      <button class="btn-back-menu" type="button">Back to Menu</button>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

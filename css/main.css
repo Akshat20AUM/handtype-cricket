@@ -1,0 +1,162 @@
+#app {
+  width: 100%;
+  max-width: 540px;
+  background: #ffffff;
+  border: 1px solid #d1d9e0;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  color: #0f5132;
+}
+
+h2 {
+  font-size: 1.4rem;
+  color: #1e293b;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.btn-primary {
+  background-color: #198754;
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #157347;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #cbd5e1;
+}
+
+/* HUD */
+.hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+  gap: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+/* Simultaneous Reveal Board */
+.reveal-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.pick-card {
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.25rem 0.5rem;
+  background: #f8fafc;
+}
+
+.pick-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #475569;
+  margin-bottom: 0.25rem;
+}
+
+.pick-value {
+  font-size: 2.5rem;
+  color: #0f172a;
+}
+
+.status-banner {
+  background: #eef2ff;
+  color: #1e3a8a;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+/* Number Pad (0 to 6) */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.num-btn {
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.85rem 0;
+  border-radius: 8px;
+}
+
+.num-btn:hover:not(:disabled) {
+  background-color: #334155;
+}
+
+/* Result Screen */
+.result-highlight {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f5132;
+}
+
+.scoreboard-summary {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-around;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 480px) {
+  #app {
+    padding: 1.25rem;
+  }
+
+  .number-pad {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

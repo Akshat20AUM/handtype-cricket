@@ -2,102 +2,312 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The HandType Cricket</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The HandType Cricket — Finger Clash Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/reset.css" />
-  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/ui-kit.css" />
+  <link rel="stylesheet" href="css/screens.css" />
 </head>
 <body>
-  <main id="app">
-    <!-- Start Screen -->
-    <section id="screen-start" class="screen">
-      <h1>The HandType Cricket</h1>
-      <p>Pick a number from 0 to 6. Match the CPU's number to take a wicket; avoid matching to score runs.</p>
-      <button id="btn-start" type="button" class="btn-primary">Start Match</button>
-    </section>
+  <!-- Portrait Orientation Guard -->
+  <div id="rotate-overlay" role="alert" aria-live="polite">
+    <div class="rotate-card">
+      <div class="phone-icon">📱↻</div>
+      <h2>Rotate Your Phone</h2>
+      <p>The HandType Cricket plays best in landscape mode.</p>
+    </div>
+  </div>
 
-    <!-- Game Screen (Toss + Active Match) -->
-    <section id="screen-game" class="screen" hidden>
-      <!-- Toss Sub-view -->
-      <div id="view-toss">
-        <h2>Coin Toss</h2>
-        <p id="toss-prompt">Call Heads or Tails:</p>
-        <div id="toss-call-buttons" class="button-row">
-          <button data-toss="heads" type="button" class="btn-secondary">Heads</button>
-          <button data-toss="tails" type="button" class="btn-secondary">Tails</button>
-        </div>
+  <!-- Main 16:9 Responsive Stage -->
+  <main id="stage">
+    <!-- Shared Stadium Background & Corner Props -->
+    <div class="stadium-backdrop" aria-hidden="true"></div>
+    <img src="assets/images/bat-stumps.png" alt="" class="prop-bat-stumps" id="prop-bat" />
+    <img src="assets/images/ball.png" alt="" class="prop-ball" id="prop-ball" />
 
-        <div id="toss-outcome-box" hidden>
-          <p id="toss-result-text"></p>
-          <div id="toss-choice-buttons" class="button-row" hidden>
-            <button data-role="bat" type="button" class="btn-primary">Bat First</button>
-            <button data-role="bowl" type="button" class="btn-primary">Bowl First</button>
-          </div>
-          <button id="btn-start-innings" type="button" class="btn-primary" hidden>Start Innings</button>
-        </div>
+    <!-- =========================================================
+         SCREEN 1: START SCREEN
+         ========================================================= -->
+    <section id="screen-start" class="screen active" aria-label="Start Screen">
+      <div class="speech-bubble bubble-left" aria-hidden="true">4 RUNS!</div>
+      <div class="speech-bubble bubble-right" aria-hidden="true">OUT!</div>
+
+      <img src="assets/images/logo.png" alt="HandType Cricket: Finger Clash Arena" class="game-logo idle-float" />
+
+      <div class="hands-hero-wrap">
+        <img src="assets/images/hands-clash.png" alt="Hands clashing" class="hands-hero" />
       </div>
 
-      <!-- Active Match Sub-view -->
-      <div id="view-match" hidden>
-        <header class="hud">
-          <div class="hud-item">
-            <span class="hud-label">Innings</span>
-            <strong id="hud-innings">1st Innings</strong>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">Role</span>
-            <strong id="hud-role">Batting</strong>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">Score</span>
-            <strong id="hud-score">0</strong>
-          </div>
-          <div id="hud-target-box" class="hud-item" hidden>
-            <span class="hud-label">Target</span>
-            <strong id="hud-target">--</strong>
-          </div>
-          <div class="hud-item">
-            <span class="hud-label">Balls</span>
-            <strong id="hud-balls">0</strong>
-          </div>
-        </header>
+      <div class="start-cta-group">
+        <button id="btn-tap-play" type="button" class="arcade-pill pill-green pill-xl idle-pulse">
+          TAP TO PLAY
+        </button>
 
-        <div class="reveal-board">
-          <div class="pick-card">
-            <span class="pick-label">Your Pick</span>
-            <strong id="reveal-player" class="pick-value">-</strong>
-          </div>
-          <div class="pick-card">
-            <span class="pick-label">CPU Pick</span>
-            <strong id="reveal-cpu" class="pick-value">-</strong>
-          </div>
+        <div class="round-icon-row">
+          <button id="btn-start-settings" type="button" class="round-btn round-gold" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+          </button>
+
+          <button id="btn-start-trophy" type="button" class="round-btn round-blue" aria-label="Match History" title="Match History">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+          </button>
+
+          <button id="btn-start-rules" type="button" class="round-btn round-cyan" aria-label="How to Play" title="How to Play">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+          </button>
         </div>
-
-        <p id="status-message" class="status-banner">Choose a number (0–6) or use your keyboard.</p>
-
-        <div id="number-pad" class="number-pad" role="group" aria-label="Number controls">
-          <button data-num="0" type="button" class="num-btn">0</button>
-          <button data-num="1" type="button" class="num-btn">1</button>
-          <button data-num="2" type="button" class="num-btn">2</button>
-          <button data-num="3" type="button" class="num-btn">3</button>
-          <button data-num="4" type="button" class="num-btn">4</button>
-          <button data-num="5" type="button" class="num-btn">5</button>
-          <button data-num="6" type="button" class="num-btn">6</button>
-        </div>
-
-        <button id="btn-next-innings" type="button" class="btn-primary" hidden>Start 2nd Innings</button>
       </div>
     </section>
 
-    <!-- Result Screen -->
-    <section id="screen-result" class="screen" hidden>
-      <h2 id="result-title">Match Over</h2>
-      <p id="result-margin" class="result-highlight"></p>
-      <div class="scoreboard-summary">
-        <p>Your Score: <strong id="final-player-score">0</strong></p>
-        <p>CPU Score: <strong id="final-cpu-score">0</strong></p>
+    <!-- =========================================================
+         SCREEN 2: LOADING SCREEN
+         ========================================================= -->
+    <section id="screen-loading" class="screen" hidden aria-label="Loading Screen">
+      <img src="assets/images/logo.png" alt="HandType Cricket" class="game-logo logo-loading idle-float" />
+
+      <div class="loading-center">
+        <h2 class="stroke-title">Loading...</h2>
+        <div class="progress-shell" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="load-bar-wrapper">
+          <div class="progress-fill" id="load-bar-fill"></div>
+        </div>
+        <span id="load-percent" class="load-percent-text">0%</span>
       </div>
-      <button id="btn-play-again" type="button" class="btn-primary">Play Again</button>
+
+      <div class="tip-banner">
+        <span class="tip-bulb" aria-hidden="true">💡</span>
+        <span class="tip-divider" aria-hidden="true"></span>
+        <p id="loading-tip-text"><strong>Tip:</strong> Match the CPU's number when bowling to take a wicket!</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: MAIN MENU (OPTIONS)
+         ========================================================= -->
+    <section id="screen-menu" class="screen" hidden aria-label="Main Menu">
+      <button id="btn-menu-back" type="button" class="round-btn round-blue top-left-back" aria-label="Back to Start">
+        <svg viewBox="0 0 24 24" class="icon-svg"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+
+      <div class="ribbon-header ribbon-gold-red">
+        <span class="spark-left" aria-hidden="true"></span>
+        <h1>OPTIONS</h1>
+        <span class="spark-right" aria-hidden="true"></span>
+      </div>
+
+      <nav class="menu-stack">
+        <button id="btn-open-modes" type="button" class="menu-bar bar-green">
+          <span class="bar-icon">🏆</span>
+          <span class="bar-sep"></span>
+          <span class="bar-label">Select Mode</span>
+          <span class="bar-chevron">›</span>
+        </button>
+
+        <button id="btn-open-history" type="button" class="menu-bar bar-blue">
+          <span class="bar-icon">📋</span>
+          <span class="bar-sep"></span>
+          <span class="bar-label">Match History</span>
+          <span class="bar-chevron">›</span>
+        </button>
+
+        <button id="btn-open-settings" type="button" class="menu-bar bar-orange">
+          <span class="bar-icon">⚙️</span>
+          <span class="bar-sep"></span>
+          <span class="bar-label">Settings</span>
+          <span class="bar-chevron">›</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- =========================================================
+         POPUP OVERLAY: SELECT MODE (Overlaps Menu)
+         ========================================================= -->
+    <div id="modal-select-mode" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-mode-title">
+      <div class="cream-panel mode-panel">
+        <div class="panel-header-tab blue-tab">
+          <h2 id="modal-mode-title">Select Mode</h2>
+        </div>
+
+        <button id="btn-close-modes" type="button" class="round-btn round-red modal-close-btn" aria-label="Close Select Mode">
+          ✕
+        </button>
+
+        <div class="mode-list">
+          <button id="btn-mode-classic" type="button" class="mode-row mode-active">
+            <img src="assets/images/ball.png" alt="" class="mode-ball-icon" />
+            <span class="bar-sep"></span>
+            <span class="mode-name">Classic Now</span>
+            <span class="bar-chevron">›</span>
+          </button>
+
+          <button type="button" class="mode-row mode-locked" disabled aria-disabled="true">
+            <span class="mode-svg-icon">⏱️</span>
+            <span class="bar-sep"></span>
+            <span class="mode-name">Timed</span>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </button>
+
+          <button type="button" class="mode-row mode-locked" disabled aria-disabled="true">
+            <span class="mode-svg-icon">🏆</span>
+            <span class="bar-sep"></span>
+            <span class="mode-name">Super Over</span>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         POPUP OVERLAY: HOW TO PLAY / HISTORY (Clean Cream Modals)
+         ========================================================= -->
+    <div id="modal-info" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-info-title">
+      <div class="cream-panel info-panel">
+        <div class="panel-header-tab blue-tab">
+          <h2 id="modal-info-title">How to Play</h2>
+        </div>
+        <button id="btn-close-info" type="button" class="round-btn round-red modal-close-btn" aria-label="Close">✕</button>
+        <div id="modal-info-body" class="info-body"></div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN 4: SETTINGS SCREEN
+         ========================================================= -->
+    <section id="screen-settings" class="screen" hidden aria-label="Settings Screen">
+      <button id="btn-settings-back" type="button" class="round-btn round-blue top-left-back" aria-label="Back">
+        <svg viewBox="0 0 24 24" class="icon-svg"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+
+      <div class="cream-panel settings-panel">
+        <div class="panel-header-tab blue-tab">
+          <span class="spark-left" aria-hidden="true"></span>
+          <h2>SETTINGS</h2>
+          <span class="spark-right" aria-hidden="true"></span>
+        </div>
+
+        <div class="settings-rows">
+          <!-- Music Volume -->
+          <div class="setting-item">
+            <div class="round-btn round-blue setting-badge" aria-hidden="true">🎵</div>
+            <label for="slider-music" class="setting-label">Music Volume</label>
+            <span class="speaker-mini" aria-hidden="true">🔊</span>
+            <input id="slider-music" type="range" min="0" max="100" value="70" class="arcade-slider slider-green" />
+            <span id="val-music" class="setting-percent">70%</span>
+          </div>
+
+          <!-- SFX Volume -->
+          <div class="setting-item">
+            <div class="round-btn round-purple setting-badge" aria-hidden="true">📢</div>
+            <label for="slider-sfx" class="setting-label">SFX Volume</label>
+            <span class="speaker-mini" aria-hidden="true">🔊</span>
+            <input id="slider-sfx" type="range" min="0" max="100" value="70" class="arcade-slider slider-blue" />
+            <span id="val-sfx" class="setting-percent">70%</span>
+          </div>
+
+          <hr class="cream-divider" />
+
+          <!-- Mute All Sounds -->
+          <div class="setting-item setting-mute-row">
+            <div class="round-btn round-slate setting-badge" aria-hidden="true">🔇</div>
+            <span id="mute-label" class="setting-label">Mute All Sounds</span>
+            <button id="toggle-mute" type="button" role="switch" aria-checked="false" aria-labelledby="mute-label" class="arcade-toggle">
+              <span class="toggle-knob"></span>
+              <span class="toggle-text">OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button id="btn-reset-settings" type="button" class="arcade-pill pill-blue">
+            ↺ Reset to Default
+          </button>
+          <button id="btn-apply-settings" type="button" class="arcade-pill pill-gold">
+            ✓ Apply
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: PLAYABLE CLASSIC MATCH SCREEN (Connected to gameLogic.js)
+         ========================================================= -->
+    <section id="screen-game" class="screen" hidden aria-label="Match Arena">
+      <button id="btn-game-exit" type="button" class="round-btn round-blue top-left-back" aria-label="Exit to Menu">
+        <svg viewBox="0 0 24 24" class="icon-svg"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+
+      <div class="cream-panel game-panel">
+        <!-- Toss View -->
+        <div id="view-toss">
+          <div class="panel-header-tab blue-tab"><h2>COIN TOSS</h2></div>
+          <p id="toss-prompt" class="game-subtext">Call Heads or Tails!</p>
+          <div id="toss-call-buttons" class="button-row">
+            <button data-toss="heads" type="button" class="arcade-pill pill-gold">Heads</button>
+            <button data-toss="tails" type="button" class="arcade-pill pill-blue">Tails</button>
+          </div>
+          <div id="toss-outcome-box" hidden>
+            <p id="toss-result-text" class="game-subtext"></p>
+            <div id="toss-choice-buttons" class="button-row" hidden>
+              <button data-role="bat" type="button" class="arcade-pill pill-green">Bat First</button>
+              <button data-role="bowl" type="button" class="arcade-pill pill-blue">Bowl First</button>
+            </div>
+            <button id="btn-start-innings" type="button" class="arcade-pill pill-green" hidden>Start Innings</button>
+          </div>
+        </div>
+
+        <!-- Active Innings View -->
+        <div id="view-match" hidden>
+          <div class="hud-strip">
+            <span id="hud-innings" class="hud-chip">1st Innings</span>
+            <span id="hud-role" class="hud-chip">Batting</span>
+            <span class="hud-chip">Score: <strong id="hud-score">0</strong></span>
+            <span id="hud-target-box" class="hud-chip" hidden>Target: <strong id="hud-target">--</strong></span>
+            <span class="hud-chip">Balls: <strong id="hud-balls">0</strong></span>
+          </div>
+
+          <div class="clash-arena">
+            <div class="clash-card blue-corner">
+              <span>YOU</span>
+              <strong id="reveal-player">-</strong>
+            </div>
+            <div class="clash-vs">VS</div>
+            <div class="clash-card red-corner">
+              <span>CPU</span>
+              <strong id="reveal-cpu">-</strong>
+            </div>
+          </div>
+
+          <p id="status-message" class="status-pill">Pick 0–6 or use your keyboard!</p>
+
+          <div id="number-pad" class="arcade-numpad">
+            <button data-num="0" type="button" class="num-key">0</button>
+            <button data-num="1" type="button" class="num-key">1</button>
+            <button data-num="2" type="button" class="num-key">2</button>
+            <button data-num="3" type="button" class="num-key">3</button>
+            <button data-num="4" type="button" class="num-key">4</button>
+            <button data-num="5" type="button" class="num-key">5</button>
+            <button data-num="6" type="button" class="num-key">6</button>
+          </div>
+
+          <button id="btn-next-innings" type="button" class="arcade-pill pill-green" hidden>Start 2nd Innings</button>
+        </div>
+
+        <!-- Result View -->
+        <div id="view-result" hidden>
+          <div class="panel-header-tab blue-tab"><h2 id="result-title">MATCH OVER</h2></div>
+          <p id="result-margin" class="result-headline"></p>
+          <div class="result-scores">
+            <span>You: <strong id="final-player-score">0</strong></span>
+            <span>CPU: <strong id="final-cpu-score">0</strong></span>
+          </div>
+          <div class="button-row">
+            <button id="btn-play-again" type="button" class="arcade-pill pill-green">Play Again</button>
+            <button id="btn-result-menu" type="button" class="arcade-pill pill-blue">Options</button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 

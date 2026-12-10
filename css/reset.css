@@ -4,31 +4,75 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 [hidden] {
   display: none !important;
 }
 
+html,
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
-  background-color: #f4f6f8;
-  color: #1a202c;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #092032;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  color: #16263b;
 }
 
 button {
-  font: inherit;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
   cursor: pointer;
   border: none;
+  background: none;
 }
 
 button:disabled {
-  opacity: 0.5;
   cursor: not-allowed;
+}
+
+/* Portrait Warning Overlay */
+#rotate-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #0d4b75 0%, #071e30 100%);
+  color: #ffffff;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.rotate-card {
+  background: #fff9e6;
+  color: #16263b;
+  border: 4px solid #ffffff;
+  outline: 4px solid #0b4a7d;
+  border-radius: 24px;
+  padding: 2rem;
+  max-width: 320px;
+}
+
+.phone-icon {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+  animation: tiltPhone 1.6s ease-in-out infinite;
+}
+
+@keyframes tiltPhone {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  #rotate-overlay {
+    display: flex;
+  }
+  #stage {
+    display: none !important;
+  }
 }
